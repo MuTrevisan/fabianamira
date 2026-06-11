@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fabiana Mira | Nutricionista — Emagrecimento para Brasileiras nos EUA</title>
+  <meta name="description" content="Nutricionista Fabiana Mira: emagrecimento sem efeito rebote para brasileiras nos EUA. Método Recalculando a Rota. Atendimento online. Agende sua consulta." />
+  <meta property="og:title" content="Fabiana Mira | Nutricionista" />
+  <meta property="og:description" content="Emagrecimento para brasileiras nos EUA. Sem dieta restritiva, sem efeito rebote. Método Recalculando a Rota." />
+  <meta property="og:image" content="perfil.webp" />
+  <meta property="og:url" content="https://nutricionista.fabianamira.com.br" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Lato:wght@300;400;700&display=swap"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Lato:wght@300;400;700&display=swap" />
+  </noscript>
+
+  <style>
+    :root {
+      --verde:       #8A9E6E;
+      --verde-escuro:#4A5E3A;
+      --verde-claro: #C8D8B4;
+      --fundo:       #FAFAF7;
+      --fundo-alt:   #F2F5EE;
+      --texto:       #2C2C2C;
+      --texto-suave: #6B7260;
+      --branco:      #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      color: var(--texto);
+      background: var(--fundo);
+      line-height: 1.7;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      background: rgba(250, 250, 247, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--verde-claro);
+      padding: 0 5%;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-logo img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .navbar-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .navbar-nome {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--texto);
+      letter-spacing: 0.02em;
+    }
+
+    .navbar-crn {
+      font-size: 0.7rem;
+      color: var(--texto-suave);
+      letter-spacing: 0.05em;
+    }
+
+    .btn-agendar {
+      background: var(--verde-escuro);
+      color: var(--branco);
+      border: none;
+      padding: 9px 20px;
+      border-radius: 4px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-agendar:hover {
+      background: var(--verde);
+      transform: translateY(-1px);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding-top: 64px;
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .hero-inner {
+      display: flex;
+      width: 100%;
+    }
+
+    .hero-foto-col {
+      width: 45%;
+      position: relative;
+      overflow: hidden;
+      background: var(--fundo-alt);
+    }
+
+    .hero-foto-col img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .hero-texto-col {
+      width: 55%;
+      display: flex;
+      align-items: center;
+      padding: 60px 7% 60px 6%;
+      background: var(--fundo);
+    }
+
+    .hero-content {}
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--verde-escuro);
+      margin-bottom: 18px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--verde);
+    }
+
+    .hero-titulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      line-height: 1.15;
+      color: var(--texto);
+      margin-bottom: 20px;
+    }
+
+    .hero-titulo em {
+      font-style: italic;
+      color: var(--verde-escuro);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--texto-suave);
+      line-height: 1.75;
+      max-width: 420px;
+      margin-bottom: 32px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      background: var(--fundo-alt);
+      border: 1px solid var(--verde-claro);
+      color: var(--verde-escuro);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-hero {
+      display: inline-block;
+      background: var(--verde-escuro);
+      color: var(--branco);
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-hero:hover {
+      background: var(--verde);
+      transform: translateY(-2px);
+    }
+
+    /* ── FOLHA SEPARADORA (assinatura visual) ── */
+    .separador {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0;
+      gap: 16px;
+    }
+
+    .separador::before,
+    .separador::after {
+      content: '';
+      flex: 1;
+      max-width: 180px;
+      height: 1px;
+      background: var(--verde-claro);
+    }
+
+    .separador svg {
+      opacity: 0.5;
+    }
+
+    /* ── SEÇÕES GENÉRICAS ── */
+    .secao {
+      padding: 80px 5%;
+    }
+
+    .secao-alt {
+      background: var(--fundo-alt);
+    }
+
+    .secao-titulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 600;
+      color: var(--texto);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .secao-subtitulo {
+      text-align: center;
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+      max-width: 520px;
+      margin: 0 auto 52px;
+    }
+
+    /* ── SOBRE ── */
+    .sobre-grid {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sobre-p {
+      font-size: 1rem;
+      color: var(--texto-suave);
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .sobre-destaque {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      font-weight: 500;
+      color: var(--verde-escuro);
+      text-align: center;
+      line-height: 1.5;
+      padding: 24px 40px;
+      border-left: 3px solid var(--verde);
+      border-right: 3px solid var(--verde);
+      margin: 12px 0;
+    }
+
+    /* ── MÉTODO ── */
+    .metodo-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .metodo-card {
+      background: var(--branco);
+      border: 1px solid var(--verde-claro);
+      border-radius: 8px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .metodo-icone {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .metodo-card-titulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--texto);
+      margin-bottom: 10px;
+    }
+
+    .metodo-card-texto {
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+      line-height: 1.7;
+    }
+
+    /* ── DESAFIO ── */
+    .desafio-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--branco);
+      border: 1px solid var(--verde-claro);
+      border-radius: 10px;
+      padding: 48px 48px;
+    }
+
+    .desafio-lista {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .desafio-lista li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--texto);
+    }
+
+    .desafio-lista li::before {
+      content: '✔';
+      color: var(--verde);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .desafio-bonus {
+      background: var(--fundo-alt);
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin-bottom: 32px;
+      font-size: 0.9rem;
+      color: var(--verde-escuro);
+      line-height: 1.7;
+    }
+
+    .desafio-bonus strong {
+      font-weight: 700;
+    }
+
+    .desafio-cta {
+      text-align: center;
+    }
+
+    /* ── ATENDIMENTO ── */
+    .atend-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .atend-card {
+      border: 1px solid var(--verde-claro);
+      border-radius: 8px;
+      padding: 32px 28px;
+      text-align: center;
+    }
+
+    .atend-icone { font-size: 1.8rem; margin-bottom: 12px; }
+
+    .atend-titulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .atend-texto {
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+      line-height: 1.6;
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-final {
+      background: var(--verde-escuro);
+      padding: 80px 5%;
+      text-align: center;
+    }
+
+    .cta-final .secao-titulo { color: var(--branco); }
+
+    .cta-final .secao-subtitulo { color: rgba(255,255,255,0.75); }
+
+    .btn-cta-final {
+      display: inline-block;
+      background: var(--branco);
+      color: var(--verde-escuro);
+      padding: 16px 40px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      margin-top: 12px;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn-cta-final:hover {
+      opacity: 0.88;
+      transform: translateY(-2px);
+    }
+
+    /* ── RODAPÉ ── */
+    .rodape {
+      background: var(--texto);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 24px 5%;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── ANIMAÇÕES ── */
+    .animar {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .animar.visivel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .navbar-crn { display: none; }
+
+      .hero {
+        min-height: auto;
+        padding-top: 64px;
+      }
+
+      .hero-inner {
+        flex-direction: column;
+      }
+
+      .hero-foto-col {
+        width: 100%;
+        height: 62vw;
+        min-height: 280px;
+        max-height: 420px;
+      }
+
+      .hero-foto-col img {
+        object-position: center 10%;
+      }
+
+      .hero-texto-col {
+        width: 100%;
+        padding: 40px 6%;
+      }
+
+      .metodo-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .atend-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .desafio-box {
+        padding: 32px 24px;
+      }
+
+      .sobre-destaque {
+        padding: 20px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <img src="logo.webp" alt="Fabiana Mira Nutricionista" />
+    </div>
+    <div class="navbar-info">
+      <span class="navbar-nome">Fabiana Mira</span>
+      <span class="navbar-crn">Nutricionista &nbsp;|&nbsp; CRN a confirmar</span>
+    </div>
+    <a
+      class="btn-agendar"
+      href="https://wa.me/5519991826873?text=Oi%20Fabiana%2C%20vim%20pelo%20site%20e%20quero%20saber%20mais!"
+      target="_blank"
+      rel="noopener"
+    >Agendar</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-foto-col">
+        <img src="perfil.webp" alt="Fabiana Mira, Nutricionista" />
+      </div>
+      <div class="hero-texto-col">
+        <div class="hero-content">
+          <span class="hero-eyebrow">Nutricionista especialista</span>
+          <h1 class="hero-titulo">
+            Emagreça de verdade,<br>
+            <em>sem efeito rebote</em><br>
+            vivendo nos EUA
+          </h1>
+          <p class="hero-desc">
+            Brasileira nos Estados Unidos e sentindo que o peso não para de subir? A mudança de rotina pede uma estratégia diferente, leve e sem dieta restritiva.
+          </p>
+          <div class="hero-badges">
+            <span class="badge">🇺🇸 Atende EUA</span>
+            <span class="badge">🇧🇷 Atende Brasil</span>
+            <span class="badge">100% Online</span>
+          </div>
+          <a
+            class="btn-hero"
+            href="https://wa.me/5519991826873?text=Oi%20Fabiana%2C%20vim%20pelo%20site%20e%20quero%20saber%20mais!"
+            target="_blank"
+            rel="noopener"
+          >Falar com a Fabiana</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEPARADOR -->
+  <div class="separador">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2C12 2 7 7 7 13C7 16.3137 9.23858 18 12 18C14.7614 18 17 16.3137 17 13C17 7 12 2 12 2Z" stroke="#8A9E6E" stroke-width="1.2" fill="none"/>
+      <path d="M12 8V22" stroke="#8A9E6E" stroke-width="1.2"/>
+      <path d="M9 12C9 12 10.5 13 12 13" stroke="#8A9E6E" stroke-width="1"/>
+      <path d="M15 11C15 11 13.5 12 12 12" stroke="#8A9E6E" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- SOBRE -->
+  <section class="secao" id="sobre">
+    <h2 class="secao-titulo animar">Quem é a Fabiana</h2>
+    <p class="secao-subtitulo animar">Uma nutricionista que entende o que é viver entre dois países</p>
+    <div class="sobre-grid">
+      <p class="sobre-p animar">
+        Quando a rotina muda, a alimentação muda junto. Produtos diferentes, horários diferentes, um ritmo de vida completamente novo. Para muitas brasileiras nos EUA, isso significa inchaço, ganho de peso e a sensação de ter perdido o controlo sobre o próprio corpo.
+      </p>
+      <p class="sobre-destaque animar">
+        "Meu trabalho é criar estratégias que funcionam na sua realidade atual, onde quer que você esteja."
+      </p>
+      <p class="sobre-p animar">
+        Com o Método Recalculando a Rota, a Fabiana guia cada paciente por um processo de reeducação alimentar que respeita a vida real: a correria, os produtos disponíveis nos EUA e a cultura alimentar brasileira que ninguém quer abandonar.
+      </p>
+    </div>
+  </section>
+
+  <div class="separador">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2C12 2 7 7 7 13C7 16.3137 9.23858 18 12 18C14.7614 18 17 16.3137 17 13C17 7 12 2 12 2Z" stroke="#8A9E6E" stroke-width="1.2" fill="none"/>
+      <path d="M12 8V22" stroke="#8A9E6E" stroke-width="1.2"/>
+    </svg>
+  </div>
+
+  <!-- MÉTODO -->
+  <section class="secao secao-alt" id="metodo">
+    <h2 class="secao-titulo animar">Método Recalculando a Rota</h2>
+    <p class="secao-subtitulo animar">Um programa de 6 meses pensado para quem quer resultados duradouros</p>
+    <div class="metodo-cards">
+      <div class="metodo-card animar">
+        <div class="metodo-icone">🧭</div>
+        <h3 class="metodo-card-titulo">Diagnóstico real</h3>
+        <p class="metodo-card-texto">Entendemos sua rotina nos EUA, seus hábitos e seus objetivos para traçar o caminho certo para você.</p>
+      </div>
+      <div class="metodo-card animar">
+        <div class="metodo-icone">🥗</div>
+        <h3 class="metodo-card-titulo">Plano personalizado</h3>
+        <p class="metodo-card-texto">Cardápio com alimentos acessíveis nos Estados Unidos, sem abrir mão do que você ama comer.</p>
+      </div>
+      <div class="metodo-card animar">
+        <div class="metodo-icone">💚</div>
+        <h3 class="metodo-card-titulo">Acompanhamento contínuo</h3>
+        <p class="metodo-card-texto">Suporte real durante todo o processo, para ajustar o que for preciso e manter a motivação.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="separador">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2C12 2 7 7 7 13C7 16.3137 9.23858 18 12 18C14.7614 18 17 16.3137 17 13C17 7 12 2 12 2Z" stroke="#8A9E6E" stroke-width="1.2" fill="none"/>
+      <path d="M12 8V22" stroke="#8A9E6E" stroke-width="1.2"/>
+    </svg>
+  </div>
+
+  <!-- DESAFIO 7 DIAS -->
+  <section class="secao" id="desafio">
+    <h2 class="secao-titulo animar">Desafio 7 Dias</h2>
+    <p class="secao-subtitulo animar">A porta de entrada para transformar sua relação com a alimentação</p>
+    <div class="desafio-box animar">
+      <ul class="desafio-lista">
+        <li>Plano alimentar completo com medidas</li>
+        <li>Lista de compras organizada para o mercado nos EUA</li>
+        <li>Orientações diárias simples e práticas</li>
+        <li>Grupo exclusivo no WhatsApp com acompanhamento da Fabiana durante os 7 dias</li>
+      </ul>
+      <div class="desafio-bonus">
+        <strong>Bônus especial:</strong> ao final do desafio, a Fabiana sorteia 1 vaga para o programa completo Recalculando a Rota de 6 meses.
+      </div>
+      <div class="desafio-cta">
+        <a
+          class="btn-hero"
+          href="https://wa.me/5519991826873?text=Oi%20Fabiana%2C%20quero%20participar%20do%20Desafio%207%20Dias!"
+          target="_blank"
+          rel="noopener"
+        >Quero participar do Desafio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATENDIMENTO -->
+  <section class="secao secao-alt" id="atendimento">
+    <h2 class="secao-titulo animar">Como funciona o atendimento</h2>
+    <p class="secao-subtitulo animar">100% online, para você de onde estiver</p>
+    <div class="atend-cards">
+      <div class="atend-card animar">
+        <div class="atend-icone">🌎</div>
+        <h3 class="atend-titulo">Para brasileiras nos EUA</h3>
+        <p class="atend-texto">Atendimento adaptado à realidade americana: produtos locais, fuso horário e rotina agitada.</p>
+      </div>
+      <div class="atend-card animar">
+        <div class="atend-icone">🇧🇷</div>
+        <h3 class="atend-titulo">Para quem está no Brasil</h3>
+        <p class="atend-texto">Consultas online com a mesma qualidade e atenção, sem precisar sair de casa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final">
+    <h2 class="secao-titulo animar">Pronta para recalcular sua rota?</h2>
+    <p class="secao-subtitulo animar">Entre em contato e dê o primeiro passo para um emagrecimento de verdade, leve e sem efeito rebote.</p>
+    <a
+      class="btn-cta-final animar"
+      href="https://wa.me/5519991826873?text=Oi%20Fabiana%2C%20vim%20pelo%20site%20e%20quero%20saber%20mais!"
+      target="_blank"
+      rel="noopener"
+    >Falar pelo WhatsApp</a>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="rodape">
+    Fabiana Mira &nbsp;|&nbsp; Nutricionista &nbsp;|&nbsp; CRN a confirmar &nbsp;&nbsp;&mdash;&nbsp;&nbsp; &copy; 2025 Todos os direitos reservados
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visivel');
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.animar').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
